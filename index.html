@@ -4,330 +4,1718 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARSH WEB STUDIO | Professional Websites</title>
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="ARSH WEB STUDIO creates modern, responsive and professional websites for businesses and brands.">
+<title>ARSH WEB STUDIO | Creative Digital Experiences</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --bg: #070b16;
+  --bg2: #0b1425;
+  --surface: #101b30;
+  --surface2: #14223b;
+  --blue: #38c5ff;
+  --purple: #917cff;
+  --white: #f6f8ff;
+  --muted: #9baac0;
+  --border: rgba(255,255,255,.09);
+  --gradient: linear-gradient(110deg,#38c5ff,#917cff);
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #071426;
-    color: white;
-    line-height: 1.6;
+  font-family: 'DM Sans',sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
 }
 
-header {
-    background: #0c1e35;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.logo {
-    color: #38bdf8;
-    font-size: 24px;
-    font-weight: bold;
+button,input,textarea {
+  font: inherit;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 15px;
+button {
+  color: inherit;
 }
 
-nav a:hover {
-    color: #38bdf8;
+.container {
+  width: min(1160px,90%);
+  margin: auto;
 }
 
-.hero {
-    min-height: 85vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 30px;
+.gradient-text {
+  color: transparent;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.2;
-    margin-bottom: 20px;
+.section {
+  padding: 105px 0;
 }
 
-span {
-    color: #38bdf8;
+.section-heading {
+  max-width: 680px;
+  text-align: center;
+  margin: 0 auto 55px;
 }
 
-.hero p {
-    color: #bdc9d8;
-    font-size: 18px;
-    margin-bottom: 30px;
+.section-tag {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: clamp(34px,5vw,50px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
 }
 
 .btn {
-    display: inline-block;
-    background: #38bdf8;
-    color: #071426;
-    padding: 13px 28px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-weight: bold;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  border: 1px solid transparent;
+  cursor: pointer;
 }
 
-.btn:hover {
-    background: white;
+.btn-primary {
+  background: var(--gradient);
+  color: #06101e;
+  box-shadow: 0 8px 30px rgba(56,197,255,.15);
 }
 
-section {
-    padding: 80px 8%;
-    text-align: center;
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(56,197,255,.28);
 }
 
-.section-title {
-    font-size: 36px;
-    color: #38bdf8;
-    margin-bottom: 15px;
+.btn-outline {
+  border-color: var(--border);
+  color: var(--white);
+  background: rgba(255,255,255,.03);
 }
 
-.section-desc {
-    color: #bdc9d8;
-    margin-bottom: 35px;
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-3px);
 }
 
-.cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
+/* HEADER */
+
+header {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(7,11,22,.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
 }
 
-.card {
-    background: #102640;
-    border: 1px solid #1e4161;
-    padding: 30px;
-    border-radius: 12px;
-    width: 270px;
-    transition: 0.3s;
+.navbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.card:hover {
-    transform: translateY(-7px);
-    border-color: #38bdf8;
+.logo {
+  font-family: 'Space Grotesk',sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.8px;
 }
 
-.card h3 {
-    color: #38bdf8;
-    margin-bottom: 12px;
+.logo-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: #07111f;
+  background: var(--gradient);
+  margin-right: 8px;
 }
 
-.card p {
-    color: #bdc9d8;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  list-style: none;
 }
 
-#about {
-    background: #0c1e35;
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
 }
 
-.about-text {
-    max-width: 750px;
-    margin: auto;
-    color: #bdc9d8;
-    font-size: 17px;
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue);
 }
 
-.project {
-    background: #102640;
-    padding: 35px;
-    border-radius: 12px;
-    width: 270px;
-    border: 1px solid #1e4161;
+.menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 20px;
 }
 
-.project h3 {
-    color: #38bdf8;
-    margin-bottom: 10px;
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  padding: 150px 0 95px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 75% 30%,rgba(56,197,255,.15),transparent 35%),
+    radial-gradient(ellipse at 10% 85%,rgba(145,124,255,.12),transparent 35%);
 }
 
-#contact {
-    background: #0c1e35;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .17;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom,black,transparent);
 }
 
-.contact-text {
-    color: #bdc9d8;
-    margin-bottom: 25px;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
 }
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid rgba(56,197,255,.25);
+  border-radius: 30px;
+  background: rgba(56,197,255,.07);
+  color: #a4e5ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 26px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #4ade80;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: clamp(46px,6vw,75px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.hero-note {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #7f90a8;
+}
+
+.hero-visual {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.orbit {
+  width: 350px;
+  height: 350px;
+  max-width: 100%;
+  border: 1px solid rgba(56,197,255,.23);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 0 90px rgba(56,197,255,.08);
+}
+
+.orbit::before,.orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(145,124,255,.2);
+  border-radius: 50%;
+}
+
+.orbit::before { inset: 28px; }
+.orbit::after { inset: 58px; }
+
+.orbit-core {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  border-radius: 32px;
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  background: linear-gradient(145deg,#1a6586,#3b3476);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 0 65px rgba(56,197,255,.23);
+  transform: rotate(-8deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.float-chip {
+  position: absolute;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #132139;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chip-one { top: 42px; right: 0; }
+.chip-two { bottom: 60px; left: 0; }
+.chip-three { bottom: 12px; right: 14px; }
+
+/* TRUST STRIP */
+
+.trust-strip {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,.015);
+}
+
+.trust-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#111e33,#0b1527);
+  transition: .35s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(56,197,255,.5);
+  box-shadow: 0 20px 50px rgba(0,0,0,.23);
+}
+
+.service-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(56,197,255,.1);
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.service-card h3 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 19px;
+  margin-bottom: 11px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.service-link {
+  display: inline-block;
+  color: var(--blue);
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ABOUT */
+
+.about {
+  background: linear-gradient(180deg,transparent,rgba(13,25,45,.5),transparent);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-art {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle,rgba(56,197,255,.17),transparent 55%),
+    #0d182b;
+}
+
+.about-art::before,.about-art::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(56,197,255,.2);
+  border-radius: 50%;
+}
+
+.about-art::before {
+  width: 260px;
+  height: 260px;
+}
+
+.about-art::after {
+  width: 320px;
+  height: 320px;
+  border-color: rgba(145,124,255,.2);
+}
+
+.about-logo {
+  position: relative;
+  z-index: 2;
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 100px;
+  font-weight: 700;
+  background: var(--gradient);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.about-content h2 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: clamp(33px,4vw,46px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.about-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 25px;
+  list-style: none;
+}
+
+.about-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: #dce7f5;
+}
+
+.check { color: var(--blue); }
+
+/* PROCESS */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+}
+
+.process-card {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.process-number {
+  color: var(--blue);
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.process-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.project-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56,197,255,.45);
+}
+
+.project-preview {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: linear-gradient(135deg,#102e4b,#29234e);
+}
+
+.project-preview.two {
+  background: linear-gradient(135deg,#153e43,#18294e);
+}
+
+.project-preview.three {
+  background: linear-gradient(135deg,#33204e,#17425e);
+}
+
+.project-info {
+  padding: 23px;
+}
+
+.project-category {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.project-info h3 {
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: 19px;
+  margin: 9px 0;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo-label {
+  display: inline-block;
+  color: #d9d0ff;
+  background: rgba(145,124,255,.12);
+  border: 1px solid rgba(145,124,255,.2);
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+/* CTA */
+
+.cta-section { padding: 80px 0 110px; }
+
+.cta-box {
+  padding: 75px 25px;
+  text-align: center;
+  border: 1px solid rgba(56,197,255,.22);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top,rgba(56,197,255,.17),transparent 60%),
+    linear-gradient(135deg,#111d33,#15132f);
+}
+
+.cta-box h2 {
+  max-width: 650px;
+  margin: 0 auto 18px;
+  font-family: 'Space Grotesk',sans-serif;
+  font-size: clamp(34px,5vw,49px);
+  line-height: 1.15;
+}
+
+.cta-box p {
+  max-width: 540px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+}
+
+/* FAQ */
+
+.faq-list {
+  max-width: 800px;
+  margin: auto;
+  display: grid;
+  gap: 13px;
+}
+
+.faq-item {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  background: #101b30;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #f6f8ff;
+  font-weight: 700;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+}
+
+.faq-answer p {
+  color: #9baac0;
+  padding: 0 20px 20px;
+  font-size: 13px;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 180px;
+}
+
+.faq-plus {
+  color: #38c5ff;
+  font-size: 20px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 35px;
+}
+
+.contact-info h3 {
+  font-size: 29px;
+  line-height: 1.25;
+}
+
+.contact-info p {
+  color: #9baac0;
+  margin: 18px 0;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(56,197,255,.1);
+}
+
+.contact-detail strong,
+.contact-detail span {
+  display: block;
+}
+
+.contact-detail span {
+  font-size: 12px;
+  color: #9baac0;
+}
+
+.contact-form {
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  background: #101b30;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  background: #0a1425;
+  color: white;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 9px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #38c5ff;
+}
+
+.form-group textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+/* FOOTER */
 
 footer {
-    text-align: center;
-    padding: 25px;
-    background: #050e1b;
-    color: #bdc9d8;
+  background: #050914;
+  border-top: 1px solid rgba(255,255,255,.09);
+  padding: 60px 0 25px;
 }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-brand p {
+  color: #9baac0;
+  font-size: 13px;
+  margin-top: 17px;
+  max-width: 340px;
+}
+
+.footer-column h4 {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.footer-column ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.footer-column a {
+  color: #9baac0;
+  font-size: 13px;
+}
+
+.footer-column a:hover {
+  color: #38c5ff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.09);
+  padding-top: 23px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #75869d;
+  font-size: 12px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(-8px) rotate(-8deg); }
+  50% { transform: translateY(8px) rotate(-8deg); }
+}
+
+/* TABLET */
+
+@media(max-width: 950px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 340px;
+  }
+
+  .services-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
 
 @media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+  .section {
+    padding: 75px 0;
+  }
 
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
+  .navbar {
+    min-height: 70px;
+  }
 
-    nav a {
-        margin: 0;
-    }
+  .menu-btn {
+    display: block;
+  }
 
-    .hero h1 {
-        font-size: 36px;
-    }
+  .nav-cta {
+    display: none;
+  }
 
-    .section-title {
-        font-size: 29px;
-    }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #0b1425;
+    padding: 22px 5%;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 130px 0 65px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px,10vw,58px);
+    letter-spacing: -2px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+
+  .orbit {
+    width: 270px;
+    height: 270px;
+  }
+
+  .orbit-core {
+    width: 110px;
+    height: 110px;
+    font-size: 42px;
+  }
+
+  .float-chip {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .services-grid,
+  .portfolio-grid,
+  .about-grid,
+  .contact-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 21px;
+  }
+
+  .cta-box {
+    padding: 48px 20px;
+  }
+
+  .footer-grid {
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .trust-items {
+    justify-content: center;
+    text-align: center;
+  }
 }
+
+@media(max-width: 380px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">ARSH WEB STUDIO</div>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      <span class="logo-icon">A</span> ARSH <span class="gradient-text">WEB STUDIO</span>
+    </a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn-primary nav-cta">Let's Talk ↗</a>
+  </div>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-    <h1>We Build <span>Modern Websites</span></h1>
-    <p>Creative websites for your growing business.</p>
-    <a href="#contact" class="btn">Let's Work Together</a>
-</section>
+  <div class="container hero-grid">
 
-<section id="services">
-    <h2 class="section-title">Our Services</h2>
-    <p class="section-desc">Solutions to grow your online presence.</p>
+    <div class="hero-content reveal">
+      <div class="hero-badge">
+        <span class="status-dot"></span>
+        CREATIVE WEB DESIGN & DEVELOPMENT
+      </div>
 
-    <div class="cards">
-        <div class="card">
-            <h3>Business Websites</h3>
-            <p>Professional websites for growing businesses.</p>
-        </div>
+      <h1>
+        Building Digital
+        <span class="gradient-text">Experiences</span>
+        That Inspire.
+      </h1>
 
-        <div class="card">
-            <h3>Portfolio Websites</h3>
-            <p>Showcase your skills and work online.</p>
-        </div>
+      <p class="hero-description">
+        We transform creative ideas into modern digital experiences.
+        From professional business websites to beautiful landing pages,
+        ARSH WEB STUDIO helps bring your vision online.
+      </p>
 
-        <div class="card">
-            <h3>Landing Pages</h3>
-            <p>Beautiful landing pages for your brand.</p>
-        </div>
-    </div>
-</section>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-primary">Explore Our Work ↗</a>
+        <a href="#services" class="btn btn-outline">Discover Services</a>
+      </div>
 
-<section id="about">
-    <h2 class="section-title">About Us</h2>
-
-    <p class="about-text">
-        Welcome to ARSH WEB STUDIO!
-        We create modern, creative and professional
-        websites to help businesses build their
-        online presence. Our goal is to make websites
-        simple, beautiful and user-friendly.
-        <br><br>
-        Your Vision, Our Design!
-    </p>
-</section>
-
-<section id="portfolio">
-
-    <h2 class="section-title">Our Portfolio</h2>
-
-    <p class="section-desc">
-        Explore our creative website design concepts.
-    </p>
-
-    <div class="cards">
-
-        <div class="project">
-            <h3>🍽️ Restaurant Website</h3>
-            <p>
-                A modern and attractive website
-                concept for restaurants.
-            </p>
-            <p style="color:#38bdf8; margin-top:15px;">
-                HTML • CSS • Responsive Design
-            </p>
-        </div>
-
-        <div class="project">
-            <h3>🏢 Business Website</h3>
-            <p>
-                A professional website concept
-                for growing businesses.
-            </p>
-            <p style="color:#38bdf8; margin-top:15px;">
-                HTML • CSS • Modern UI
-            </p>
-        </div>
-
-        <div class="project">
-            <h3>💼 Personal Portfolio</h3>
-            <p>
-                A beautiful portfolio concept
-                for creative professionals.
-            </p>
-            <p style="color:#38bdf8; margin-top:15px;">
-                HTML • CSS • Portfolio Design
-            </p>
-        </div>
-
+      <p class="hero-note">✦ Creative thinking. Modern design. Responsive websites.</p>
     </div>
 
-    <p style="color:#38bdf8; margin-top:30px;">
-        These are sample design concepts.
-    </p>
+    <div class="hero-visual reveal">
+      <div class="orbit">
+        <div class="orbit-core">AW</div>
+        <div class="float-chip chip-one">✦ Creative Design</div>
+        <div class="float-chip chip-two">⌘ Development</div>
+        <div class="float-chip chip-three">↗ Digital Growth</div>
+      </div>
+    </div>
 
+  </div>
 </section>
 
-<section id="contact">
-    <h2 class="section-title">Let's Talk!</h2>
-    <p class="contact-text">
-        Have a website project in mind?
-        Let's create something amazing.
-    </p>
-    <p style="color:#38bdf8;">
+<div class="trust-strip">
+  <div class="container trust-items">
+    <span>✦ MODERN DESIGN</span>
+    <span>✦ RESPONSIVE LAYOUTS</span>
+    <span>✦ CREATIVE SOLUTIONS</span>
+    <span>✦ USER EXPERIENCE</span>
+  </div>
+</div>
 
-<a href="https://mail.google.com/mail/?view=cm&to=contect151699%40gmail.com"
-   class="btn" target="_blank">
-    Contact Us
-</a>
-    </p>
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-tag">WHAT WE DO</span>
+      <h2>Digital Solutions For <span class="gradient-text">Modern Brands.</span></h2>
+      <p>Creative services to help businesses and individuals build a strong online presence.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Website Development</h3>
+        <p>Modern and responsive websites built for businesses, creators and professional brands.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Clean and attractive interfaces designed to make digital experiences easy to use.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Layouts that adapt to mobile phones, tablets, laptops and desktop screens.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <h3>Website Optimization</h3>
+        <p>Improve website structure, performance basics and the visitor experience.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🛠️</div>
+        <h3>Website Maintenance</h3>
+        <p>Content updates, design improvements and ongoing website support.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🚀</div>
+        <h3>Landing Pages</h3>
+        <p>Focused landing pages for services, products, campaigns and new ideas.</p>
+        <a href="#contact" class="service-link">Discuss a project ↗</a>
+      </article>
+
+    </div>
+  </div>
 </section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+
+    <div class="about-art reveal">
+      <div class="about-logo">AW</div>
+    </div>
+
+    <div class="about-content reveal">
+      <span class="section-tag">ABOUT OUR STUDIO</span>
+      <h2>Creative Ideas. <span class="gradient-text">Powerful Digital Experiences.</span></h2>
+
+      <p>
+        ARSH WEB STUDIO is a growing web design and development studio
+        focused on creating modern, attractive and responsive websites.
+      </p>
+
+      <p>
+        Our vision is to help businesses, creators and individuals
+        present their ideas professionally on the internet.
+      </p>
+
+      <ul class="about-list">
+        <li><span class="check">✓</span> Modern and clean design approach</li>
+        <li><span class="check">✓</span> Mobile-friendly website layouts</li>
+        <li><span class="check">✓</span> Focus on usability and accessibility</li>
+        <li><span class="check">✓</span> Creative and practical solutions</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-tag">HOW WE WORK</span>
+      <h2>Our Simple <span class="gradient-text">Creative Process.</span></h2>
+      <p>A clear process helps turn an idea into a finished website.</p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-card reveal">
+        <div class="process-number">01</div>
+        <h3>Discovery</h3>
+        <p>Understand the project goals, audience and website requirements.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="process-number">02</div>
+        <h3>Planning & Design</h3>
+        <p>Plan the website structure, layout, colours and visual direction.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="process-number">03</div>
+        <h3>Development</h3>
+        <p>Build the website and adapt it for different screen sizes.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="process-number">04</div>
+        <h3>Review & Launch</h3>
+        <p>Test the website, make agreed improvements and prepare it for launch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-tag">SELECTED WORK</span>
+      <h2>Ideas Into <span class="gradient-text">Digital Designs.</span></h2>
+      <p>Explore sample concepts that demonstrate our creative direction.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <article class="project-card reveal">
+        <div class="project-preview">🛍️</div>
+        <div class="project-info">
+          <span class="project-category">E-COMMERCE DESIGN</span>
+          <h3>Modern Online Store</h3>
+          <p>A concept for a clean online shopping experience with product-focused layouts.</p>
+          <span class="demo-label">DEMO CONCEPT — NOT A CLIENT PROJECT</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-preview two">🏢</div>
+        <div class="project-info">
+          <span class="project-category">BUSINESS WEBSITE</span>
+          <h3>Corporate Business</h3>
+          <p>A professional website concept for presenting business services and information.</p>
+          <span class="demo-label">DEMO CONCEPT — NOT A CLIENT PROJECT</span>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-preview three">🚀</div>
+        <div class="project-info">
+          <span class="project-category">LANDING PAGE</span>
+          <h3>Startup Launch Page</h3>
+          <p>A modern landing page concept for introducing a new product or idea.</p>
+          <span class="demo-label">DEMO CONCEPT — NOT A CLIENT PROJECT</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <span class="section-tag">LET'S CREATE SOMETHING</span>
+      <h2>Have an Idea? Let's Build Something <span class="gradient-text">Great.</span></h2>
+      <p>Tell us about your website idea and let's discuss how to bring it online.</p>
+      <a href="#contact" class="btn btn-primary">Start a Conversation ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="section" id="faq">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-tag">COMMON QUESTIONS</span>
+      <h2>Frequently Asked <span class="gradient-text">Questions.</span></h2>
+      <p>Some helpful information about our website design and development services.</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          What kind of websites can you create?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>We can create business websites, portfolio websites, landing pages, personal websites and other custom website concepts.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Will my website work on mobile devices?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Responsive design is an important part of our approach, so layouts are designed to adapt to different screen sizes.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          How can I discuss a website project?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>You can use the contact form below to prepare an email describing your project requirements.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          How long does website development take?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>The timeline depends on the website's size, features, content and project requirements. A timeline can be discussed after reviewing the project.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Can I request changes to my website?
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Project changes can be discussed and agreed upon during the planning and review stages.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="section" id="contact">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-tag">GET IN TOUCH</span>
+      <h2>Let's Talk About Your <span class="gradient-text">Project.</span></h2>
+      <p>Have an idea? Send us your project details and start a conversation.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+
+        <h3>Let's create something meaningful together.</h3>
+
+        <p>
+          Tell us what you have in mind. Share your website goals,
+          preferred design and the features you need.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>Use the contact form to prepare an email</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">🌍</div>
+          <div>
+            <strong>Working Worldwide</strong>
+            <span>Digital projects and online collaboration</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">💻</div>
+          <div>
+            <strong>Our Focus</strong>
+            <span>Modern web design and development</span>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- CONTACT FORM -->
+
+      <form class="contact-form reveal" id="contactForm">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Project Subject</label>
+          <input
+            type="text"
+            id="subject"
+            placeholder="Example: Business Website"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea
+            id="message"
+            placeholder="Tell us about your website idea..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Prepare Email ↗
+        </button>
+
+        <p style="color:#8fa2ba;font-size:11px;margin-top:13px;">
+          This form opens your email application with a pre-filled message.
+          It does not send or store your information on this website.
+        </p>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
 
 <footer>
-    © 2026 ARSH WEB STUDIO. All Rights Reserved.
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <a href="#home" class="logo">
+          <span class="logo-icon">A</span>
+          ARSH <span class="gradient-text">WEB STUDIO</span>
+        </a>
+
+        <p>
+          Creating modern digital experiences through creative
+          thinking, clean design and responsive web development.
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>Quick Links</h4>
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>Our Services</h4>
+
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">Responsive Design</a></li>
+          <li><a href="#services">Landing Pages</a></li>
+          <li><a href="#services">Website Maintenance</a></li>
+        </ul>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="currentYear"></span> ARSH WEB STUDIO. All rights reserved.
+      </p>
+
+      <a href="#home">Back to Top ↑</a>
+
+    </div>
+
+  </div>
+
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+  const opened = navLinks.classList.toggle("open");
+
+  menuBtn.textContent = opened ? "✕" : "☰";
+
+  menuBtn.setAttribute(
+    "aria-expanded",
+    String(opened)
+  );
+
+});
+
+
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+
+    navLinks.classList.remove("open");
+
+    menuBtn.textContent = "☰";
+
+    menuBtn.setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+
+// FAQ ACCORDION
+
+document.querySelectorAll(".faq-question").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const currentItem = button.parentElement;
+
+    const isAlreadyOpen = currentItem.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(function(item) {
+
+      item.classList.remove("open");
+
+      item.querySelector(".faq-question")
+        .setAttribute("aria-expanded", "false");
+
+      item.querySelector(".faq-plus").textContent = "+";
+
+    });
+
+    if (!isAlreadyOpen) {
+
+      currentItem.classList.add("open");
+
+      button.setAttribute("aria-expanded", "true");
+
+      button.querySelector(".faq-plus").textContent = "−";
+
+    }
+
+  });
+
+});
+
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(function(element) {
+
+    revealObserver.observe(element);
+
+  });
+
+} else {
+
+  revealElements.forEach(function(element) {
+
+    element.classList.add("visible");
+
+  });
+
+}
+
+
+// CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+
+  const email = document.getElementById("email").value.trim();
+
+  const subject = document.getElementById("subject").value.trim();
+
+  const message = document.getElementById("message").value.trim();
+
+
+  if (!name || !email || !subject || !message) {
+
+    alert("Please fill in all fields.");
+
+    return;
+
+  }
+
+
+  // Replace this placeholder with a guardian-approved
+  // business email address before publishing.
+
+  const businessEmail = "YOUR-APPROVED-EMAIL@example.com";
+
+
+  if (businessEmail.includes("YOUR-APPROVED-EMAIL")) {
+
+    alert("The website owner needs to configure the business email first.");
+
+    return;
+
+  }
+
+
+  const emailSubject = encodeURIComponent(
+    "Website Project Inquiry: " + subject
+  );
+
+  const emailBody = encodeURIComponent(
+    "Hello ARSH WEB STUDIO,\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Project: " + subject + "\n\n" +
+    "Project Details:\n" + message
+  );
+
+
+  window.location.href =
+    "mailto:" + businessEmail +
+    "?subject=" + emailSubject +
+    "&body=" + emailBody;
+
+});
+
+</script>
 
 </body>
 </html>
